@@ -1,0 +1,18 @@
+## Better storage plans on s3
+
+* Create a bucket on S3 'yournews3source'
+* Goto management section and find life cycle rule
+* In life Cycle Rule name it like 'newlifecyclerule'
+* Choose a rule scope to 'Apply to all objects in the bucket' also acknowledge warning
+* In Lifecycle rule actions choose these
+	* Transition noncurrent versions of objects between storage classes
+	* Permanently delete noncurrent versions of objects also acknowledge warning
+* In Transition noncurrent versions of objects between storage classes
+	* Standard IA = 30 Days
+	* One-Zone IA = 90 Days
+	* Glacier Deep Archive = 120
+* In Permanently delete noncurrent versions of objects
+	* Days after objects become noncurrent = 150
+	* Number of newer versions to retain - Optional = 5
+
+Hit save.
